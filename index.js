@@ -1,4 +1,4 @@
-// Importamos la librería Express para crear el servidor
+
 const express = require('express');
 
 // fs permite leer y escribir archivos (viene incluido en Node)
@@ -19,9 +19,6 @@ const ARCHIVO_USUARIOS = './usuarios.json';
 // Permite que el servidor entienda datos en formato JSON
 app.use(express.json());
 
-// -----------------------------------------------
-// FUNCIONES DE APOYO
-// -----------------------------------------------
 
 // Lee los usuarios guardados en el archivo
 function leerUsuarios() {
@@ -38,19 +35,14 @@ function guardarUsuarios(usuarios) {
   fs.writeFileSync(ARCHIVO_USUARIOS, JSON.stringify(usuarios, null, 2));
 }
 
-// -----------------------------------------------
-// RUTA DE PRUEBA
-// -----------------------------------------------
+
 
 // Comprueba que el servidor está funcionando
 app.get('/', (req, res) => {
   res.json({ mensaje: 'API de registro e inicio de sesión funcionando' });
 });
 
-// -----------------------------------------------
-// SERVICIO DE REGISTRO
-// Recibe un usuario y una contraseña, los valida y los guarda
-// -----------------------------------------------
+
 app.post('/registro', async (req, res) => {
   // Tomamos los datos que envía el cliente
   const { usuario, contrasena } = req.body;
@@ -90,10 +82,7 @@ app.post('/registro', async (req, res) => {
   res.status(201).json({ mensaje: 'Usuario registrado correctamente' });
 });
 
-// -----------------------------------------------
-// SERVICIO DE INICIO DE SESIÓN
-// Recibe un usuario y una contraseña y verifica si son correctos
-// -----------------------------------------------
+
 app.post('/login', async (req, res) => {
   // Tomamos los datos que envía el cliente
   const { usuario, contrasena } = req.body;
@@ -126,9 +115,7 @@ app.post('/login', async (req, res) => {
   res.json({ mensaje: 'Autenticación satisfactoria' });
 });
 
-// -----------------------------------------------
-// ENCENDEMOS EL SERVIDOR
-// -----------------------------------------------
+
 app.listen(PUERTO, () => {
   console.log(`Servidor corriendo en http://localhost:${PUERTO}`);
 });
